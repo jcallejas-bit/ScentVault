@@ -1,0 +1,105 @@
+
+/* General page styling */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+    margin: 0;
+    padding: 0;
+    color: #333;
+}
+
+/* Header */
+header {
+    background-color: #252525;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+/* Main content */
+main {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+/* Sections */
+.add-fragrance,
+.collection {
+    background-color: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 10px;
+}
+
+/* Fragrance cards */
+.fragrance-card {
+    background-color: #f8f8f8;
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+
+/* Delete button */
+.delete-button {
+    background-color: #b83232;
+    color: white;
+    border: none;
+    padding: 9px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.delete-button:hover {
+    background-color: #8f2424;
+}
+
+/* Empty collection message */
+.empty-message {
+    color: #777;
+    text-align: center;
+    padding: 20px;
+}
+
+
+/* Form layout */
+#fragrance-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#fragrance-form input,
+#fragrance-form select {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+#fragrance-form button {
+    padding: 12px;
+    background-color: #252525;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#fragrance-form button:hover {
+    background-color: #444;
+}
+
+/* Responsive layout */
+@media (max-width: 600px) {
+    main {
+        margin: 10px;
+        padding: 10px;
+    }
+
+    .add-fragrance,
+    .collection {
+        padding: 18px;
+    }
+}

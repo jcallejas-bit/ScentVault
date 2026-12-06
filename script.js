@@ -4,15 +4,14 @@ const fragranceForm = document.getElementById("fragrance-form");
 const fragranceList = document.getElementById("fragrance-list");
 const formMessage = document.getElementById("form-message");
 
-// Retrieve previously saved fragrances from Local Storage
+// retrieve previously saved fragrances from Local Storage
 let fragrances = JSON.parse(localStorage.getItem("fragrances")) || [];
 
-// Display all saved fragrances
+// display all saved fragrances
 function displayFragrances() {
 
     fragranceList.replaceChildren();
 
-    // Check if the collection is empty
     if (fragrances.length === 0) {
         const emptyMessage = document.createElement("p");
         emptyMessage.className = "empty-message";
@@ -49,9 +48,39 @@ function displayFragrances() {
         card.appendChild(season);
         card.appendChild(occasion);
 
+        // Create a Delete button
+        const deleteButton = document.createElement("button");
+        deleteButton.textContent = "Delete";
+        deleteButton.className = "delete-button";
+        deleteButton.type = "button";
+
+        // Handle the Delete button click
+        deleteButton.addEventListener("click", function() {
+        deleteFragrance(fragrances.indexOf(fragrance));
+});
+
+
+
+card.appendChild(deleteButton);
+
         fragranceList.appendChild(card);
     });
 }
+
+    // Delete a fragrance from the collection
+    function deleteFragrance(index) {
+
+    // Remove the selected fragrance
+    fragrances = removeFragrance(fragrances, index);
+
+    // Save the updated collection
+    saveFragrances(fragrances, localStorage);
+
+    // Refresh the collection
+    displayFragrances();
+}
+
+
 
 // Handle the form submission
 fragranceForm.addEventListener("submit", function(event) {
@@ -80,16 +109,15 @@ fragranceForm.addEventListener("submit", function(event) {
         type: type,
         season: season,
         occasion: occasion
-    };
+};
 
     // Add the fragrance to the collection
     fragrances.push(newFragrance);
 
     // Save the updated collection in Local Storage
     localStorage.setItem("fragrances", JSON.stringify(fragrances));
-
-    // Display the updated collection
     displayFragrances();
+
 
     // Show a success message
     formMessage.textContent = "Fragrance saved successfully!";
@@ -98,7 +126,7 @@ fragranceForm.addEventListener("submit", function(event) {
     // Clear the form
     fragranceForm.reset();
 
-});
+    });
 
 // Display previously saved fragrances when the page opens
 displayFragrances();
