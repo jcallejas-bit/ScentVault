@@ -70,6 +70,15 @@ card.appendChild(deleteButton);
     // Delete a fragrance from the collection
     function deleteFragrance(index) {
 
+        // Ask for confirmation before deleting
+        const confirmed = confirmDeletion(function(message) {
+            return window.confirm(message);
+        });
+        
+        if (!confirmed) {
+        return;
+}
+
     // Remove the selected fragrance
     fragrances = removeFragrance(fragrances, index);
 

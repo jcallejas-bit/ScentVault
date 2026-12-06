@@ -76,3 +76,31 @@ runTest("Save fragrances to storage", function() {
         throw new Error("Fragrance was not saved correctly");
     }
 });
+
+// Test 4: Cancel fragrance deletion
+
+runTest("Cancel fragrance deletion", function() {
+
+    const confirmed = confirmDeletion(function() {
+        return false;
+    });
+
+    if (confirmed !== false) {
+        throw new Error("Deletion was not cancelled");
+    }
+
+});
+
+// Test 5: Confirm fragrance deletion
+
+runTest("Confirm fragrance deletion", function() {
+
+    const confirmed = confirmDeletion(function() {
+        return true;
+    });
+
+    if (confirmed !== true) {
+        throw new Error("Deletion was not confirmed");
+    }
+
+});
