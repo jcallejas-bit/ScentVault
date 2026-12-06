@@ -124,3 +124,33 @@ The following features are not included in this initial version:
 ## Sprint Information
 
 Sprint 1 establishes the first working version of ScentVault. Future development sprints may introduce additional features and improvements.
+
+## Sprint 2: Fragrance Deletion and Automated Tests
+
+### Prerequisites
+- A web browser (Chrome, Safari, Firefox, etc.).
+- No additional installations or dependencies are required.
+
+### Running Automated Tests
+
+1. Open the ScentVault project folder in Terminal.
+2. Run the following command:
+
+   `open test.html`
+
+3. The browser will open the automated test page.
+4. Check that all three tests display PASS.
+
+### Trying the New Functionality
+
+1. Open `index.html` in your browser.
+2. Enter a fragrance name and brand.
+3. Select the fragrance type, season, and occasion.
+4. Click **Save Fragrance**.
+5. The fragrance will appear in My Collection.
+6. Click **Delete** to remove a fragrance from the collection.
+
+### Known Limitations
+- Fragrances are stored in the browser's Local Storage.
+- The collection is not shared between different browsers or devices.
+- There is no user login or online database.

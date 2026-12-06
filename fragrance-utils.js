@@ -15,3 +15,8 @@ function removeFragrance(fragrances, index) {
 function saveFragrances(fragrances, storage) {
     storage.setItem("fragrances", JSON.stringify(fragrances));
 }
+
+// Check if the user confirms fragrance deletion
+function confirmDeletion(confirmFunction) {
+    return confirmFunction("Are you sure you want to delete this fragrance?");
+}
